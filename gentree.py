@@ -891,7 +891,7 @@ def process(kerneldir, copy_list_file, git_revision=None,
         backports_version = "(see git)"
         kernel_version = "(see git)"
     else:
-        backports_version = git.describe(tree=source_dir, extra_args=['--long'])
+        backports_version = git.describe(tree=source_dir, extra_args=['--long', '--tags'])
         kernel_version = git.describe(rev=args.git_revision or 'HEAD',
                                       tree=args.kerneldir,
                                       extra_args=['--long'])
