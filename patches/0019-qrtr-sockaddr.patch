@@ -1,0 +1,14 @@
+--- a/net/qrtr/af_qrtr.c
++++ b/net/qrtr/af_qrtr.c
+@@ -15,6 +15,11 @@
+ 
+ #include "qrtr.h"
+ 
++#if LINUX_VERSION_IS_LESS(6,19,0)
++/* struct proto_ops uses struct sockaddr before 6.19 */
++#define sockaddr_unsized sockaddr
++#endif
++
+ #define QRTR_PROTO_VER_1 1
+ #define QRTR_PROTO_VER_2 3
+ 

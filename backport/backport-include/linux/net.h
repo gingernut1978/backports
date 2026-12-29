@@ -17,6 +17,14 @@ static inline int backport_kernel_connect(struct socket *sock,
 	return kernel_connect(sock, (struct sockaddr *)addr, addrlen, flags);
 }
 #define kernel_connect backport_kernel_connect
+
+static inline int backport_kernel_bind(struct socket *sock,
+				       struct sockaddr_unsized *addr,
+				       int addrlen)
+{
+	return kernel_bind(sock, (struct sockaddr *)addr, addrlen);
+}
+#define kernel_bind backport_kernel_bind
 #endif /* < 6.19 */
 
 #endif /* __BACKPORT_LINUX_NET_H */
