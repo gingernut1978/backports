@@ -58,4 +58,13 @@
 			 default: (x)))
 #endif
 
+#ifndef __flex_counter
+#if __has_builtin(__builtin_counted_by_ref) && \
+    !defined(CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF)
+#define __flex_counter(FAM)	__builtin_counted_by_ref(FAM)
+#else
+#define __flex_counter(FAM)	((void *)NULL)
+#endif
+#endif
+
 #endif /* _BACKPORTS_LINUX_COMPILER_TYPES_H */
