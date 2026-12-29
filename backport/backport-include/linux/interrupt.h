@@ -42,4 +42,16 @@ static inline void tasklet_disable_in_atomic(struct tasklet_struct *t)
 }
 #endif
 
+#if LINUX_VERSION_IS_LESS(7,3,0)
+#include <linux/irq.h>
+/* irq_can_set_affinity() is not exported to modules on older kernels */
+#define irq_can_set_affinity LINUX_BACKPORT(irq_can_set_affinity)
+static inline int irq_can_set_affinity(unsigned int irq)
+{
+	struct irq_data *d = irq_get_irq_data(irq);
+
+	return d && irqd_can_balance(d) && d->chip && d->chip->irq_set_affinity;
+}
+#endif
+
 #endif /* _BP_LINUX_INTERRUPT_H */
