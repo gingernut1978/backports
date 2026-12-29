@@ -1,0 +1,58 @@
+--- a/compat/lib-crypto-aes.c
++++ b/compat/lib-crypto-aes.c
+@@ -5,12 +5,24 @@
+  */
+ 
+ #include <crypto/aes-cbc-macs.h>
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CBC)
+ #include <crypto/aes-cbc.h>
++#endif
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CCM)
+ #include <crypto/aes-ccm.h>
++#endif
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CTR)
+ #include <crypto/aes-ctr.h>
++#endif
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_ECB)
+ #include <crypto/aes-ecb.h>
++#endif
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_GCM)
+ #include <crypto/aes-gcm.h>
++#endif
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_XTS)
+ #include <crypto/aes-xts.h>
++#endif
+ #include <crypto/aes.h>
+ #include <crypto/gf128mul.h>
+ #include <crypto/utils.h>
+@@ -542,7 +554,7 @@
+ 	aes_zeroize_key(&key);
+ }
+ 
+-#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CBC_MACS)
++#if IS_ENABLED(CPTCFG_BPAUTO_BUILD_CRYPTO_LIB_AES_CBC_MACS)
+ 
+ #ifndef aes_cbcmac_blocks_arch
+ static bool aes_cbcmac_blocks_arch(u8 h[AES_BLOCK_SIZE],
+@@ -2115,7 +2127,7 @@
+ }
+ #endif /* !CONFIG_CRYPTO_LIB_AES_CCM */
+ 
+-static int __init aes_mod_init(void)
++static int __init __maybe_unused aes_mod_init(void)
+ {
+ #ifdef aes_mod_init_arch
+ 	aes_mod_init_arch();
+@@ -2133,12 +2145,6 @@
+ 	}
+ 	return 0;
+ }
+-subsys_initcall(aes_mod_init);
+-
+-static void __exit aes_mod_exit(void)
+-{
+-}
+-module_exit(aes_mod_exit);
+ 
+ MODULE_DESCRIPTION("AES block cipher");
+ MODULE_AUTHOR("Ard Biesheuvel <ard.biesheuvel@linaro.org>");
