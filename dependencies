@@ -7,10 +7,6 @@ WL1251_SDIO kconfig: CONFIG_WILINK_PLATFORM_DATA
 HOSTAP 4.18
 ATMEL 4.18
 
-# needs .ndo_get_port_parent_id
-QTNFMAC 5.1
-QTNFMAC_PCIE 5.1
-
 # For Coexsitence the BT driver has to export rsi_bt_ops
 RSI_COEX 4.17
 
