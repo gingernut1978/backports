@@ -98,4 +98,37 @@ static __always_inline void __write_once_size(volatile void *p, void *res, int s
 #define data_race(expr)	(expr)
 #endif
 
+/* takes the return value as first argument since 7.0 */
+#if LINUX_VERSION_IS_LESS(7,0,0)
+#undef __cond_acquires
+#define __cond_acquires(...)
+#endif
+
+/* context analysis, since 7.0 */
+#ifndef __must_hold_shared
+#define __must_hold_shared(...)
+#endif
+
+#ifndef __acquires_shared
+#define __acquires_shared(...)
+#endif
+
+#ifndef __context_unsafe
+#define __context_unsafe(comment)
+#endif
+
+#ifndef context_lock_struct
+#define __reentrant_ctx_lock
+#define context_lock_struct(name, ...) struct __VA_ARGS__ name
+#define token_context_lock(name, ...)					\
+	context_lock_struct(__ctx_lock_##name, ##__VA_ARGS__) {};	\
+	extern const struct __ctx_lock_##name *name
+#define disable_context_analysis()
+#define enable_context_analysis()
+#endif
+
+#ifndef __releases_shared
+#define __releases_shared(...)
+#endif
+
 #endif /* __BACKPORT_LINUX_COMPILER_H */
